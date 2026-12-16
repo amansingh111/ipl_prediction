@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pkl
+.env
+*.zip
+.ruff_cache/

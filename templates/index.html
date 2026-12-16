@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<style>
+body{margin:6vh auto;padding:0 20px;max-width:520px;background:#eff4f5;color:#142f41;font:16px/1.5 system-ui}
+main{background:white;border-radius:16px;padding:6%;box-shadow:0 12px 42px #16354c12}
+h1{line-height:1.15;margin:.35em 0}small{color:#08695c;letter-spacing:.12em;font-weight:bold}
+label{display:block;font-weight:600;margin-top:14px}input,select,button{font:inherit;padding:10px;border:1px solid #a4b8c4;border-radius:7px;width:100%;box-sizing:border-box;background:white;color:inherit}
+button{background:#066858;color:white;margin-top:20px;cursor:pointer}output{display:block;margin-top:16px;font-weight:bold}aside{color:#ab2424}a{color:#08695c}
+</style><main><small>AMAN SINGH / ML DEMO</small><h1>{{title}}</h1><p>{{notice}}</p>
+<form action="/predict" method="post">
+{% for key,(label,choices) in fields.items() %}
+<label for="{{key}}">{{label}}</label>
+{% if choices %}<select id="{{key}}" name="{{key}}" required><option value="">Select</option>
+{% for option in choices %}<option {% if values and values.get(key)==option %}selected{% endif %}>{{option}}</option>{% endfor %}</select>
+{% else %}<input id="{{key}}" type="number" step="any" name="{{key}}" required value="{{values.get(key,'') if values else ''}}">{% endif %}
+{% endfor %}<button>Predict</button></form>
+{% if result %}<output>Prediction: {{result}}</output>{% endif %}
+{% if error %}<aside role="alert">{{error}}</aside>{% endif %}
+<p>Contains <a href="https://cricsheet.org/">Cricsheet</a> data under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</p></main></html>
